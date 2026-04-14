@@ -1,0 +1,11 @@
+﻿{
+  "selected_engine_id": "kogl_integrated",
+  "auto_detect_form": true,
+  "prediction_threshold": 0.55,
+  "evidence_threshold": 0.3,
+  "max_evidence_sentences": 10,
+  "strip_article_titles": true,
+  "normalize_whitespace": true,
+  "remove_page_artifacts": true,
+  "max_length": 512
+}

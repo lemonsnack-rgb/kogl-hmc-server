@@ -1,0 +1,56 @@
+{
+  "request": {
+    "engine_id": "kogl_integrated",
+    "text": "계약서 본문 전체 텍스트",
+    "file_name": "sample1.txt",
+    "strip_article_titles": true,
+    "normalize_whitespace": true,
+    "remove_page_artifacts": true,
+    "prediction_threshold": 0.55,
+    "evidence_threshold": 0.3,
+    "max_evidence_sentences": 10,
+    "auto_detect_form": true,
+    "max_length": 512
+  },
+  "response": {
+    "ok": true,
+    "file_name": "sample1.txt",
+    "device": "cpu",
+    "selected_engine_id": "kogl_integrated",
+    "selected_engine_name": "KOGL-KLUE-Base New",
+    "resolved_engine_id": "kogl_integrated",
+    "resolved_engine_name": "KOGL-KLUE-Base New",
+    "resolved_model_dir": ".\\best_model",
+    "detected_form_type": "신형",
+    "preprocessed_text": "전처리된 본문",
+    "predicted_type": "유형2",
+    "predicted_display": "유형2",
+    "predicted_description": "출처표시 + 비영리 + 변경허용",
+    "confidence": 0.551234,
+    "probabilities": {
+      "유형1": 0.1021,
+      "유형2": 0.5512,
+      "유형3": 0.2134,
+      "유형4": 0.1333
+    },
+    "evidence_sentences": [
+      {
+        "sentence": "대상저작물은 비영리 목적에 한하여 사용할 수 있다.",
+        "score": 0.91,
+        "label": "유형2"
+      }
+    ],
+    "settings_used": {
+      "selected_engine_id": "kogl_integrated",
+      "auto_detect_form": true,
+      "prediction_threshold": 0.55,
+      "evidence_threshold": 0.3,
+      "max_evidence_sentences": 10,
+      "strip_article_titles": true,
+      "normalize_whitespace": true,
+      "remove_page_artifacts": true,
+      "max_length": 512
+    },
+    "settings_path": "app_data/kogl_ui_settings.json"
+  }
+}

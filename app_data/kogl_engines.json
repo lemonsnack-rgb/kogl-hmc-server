@@ -1,0 +1,10 @@
+﻿[
+  {
+    "id": "kogl_integrated",
+    "name": "KOGL 통합 엔진",
+    "model_dir": ".\\best_model",
+    "form_type": "통합",
+    "description": "통합 학습 데이터로 학습된 기본 엔진입니다. 신형/구형 계약서를 하나의 모델로 처리할 때 사용합니다",
+    "enabled": true
+  }
+]

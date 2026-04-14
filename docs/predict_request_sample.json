@@ -1,0 +1,13 @@
+﻿{
+  "engine_id": "kogl_integrated",
+  "file_name": "sample_contract.txt",
+  "text": "제1조 (목적) 본 계약은 대상저작물의 이용 조건을 정한다. 대상저작물은 비영리 목적에 한하여 사용할 수 있다. 이용자는 출처를 표시하여야 한다. 수정, 편집 및 재구성은 허용된다.",
+  "strip_article_titles": true,
+  "normalize_whitespace": true,
+  "remove_page_artifacts": true,
+  "prediction_threshold": 0.55,
+  "evidence_threshold": 0.3,
+  "max_evidence_sentences": 10,
+  "auto_detect_form": true,
+  "max_length": 512
+}

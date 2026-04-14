@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KOGL 추정 웹서비스</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">문</div>
+            <div class="brand-text">
+                <div class="brand-title">KOGL 추정 웹서비스</div>
+                <div class="brand-sub">메인에서는 현재 선택된 엔진만 표시하고, 설정에서 엔진을 등록·선택·삭제합니다.</div>
+            </div>
+        </div>
+        <div class="top-actions simple-actions">
+            <button class="btn secondary" id="settingsBtn">설정 / 엔진 관리</button>
+            <button class="btn primary" id="predictBtn">추정</button>
+        </div>
+    </header>
+
+    <section class="hero-strip">
+        <div class="hero-card">
+            <span class="hero-label">현재 선택된 엔진</span>
+            <strong id="selectedEngineName">-</strong>
+        </div>
+        <div class="hero-card wide">
+            <span class="hero-label">엔진 폴더</span>
+            <strong id="selectedEnginePath">-</strong>
+        </div>
+        <div class="hero-card wide">
+            <span class="hero-label">엔진 설명</span>
+            <strong id="selectedEngineDescription">-</strong>
+        </div>
+    </section>
+
+    <div class="content">
+        <section class="left-panel card">
+            <div class="panel-title">원본 데이터 View</div>
+            <div class="meta-row">
+                <div class="meta-item"><span>선택 파일</span><strong id="currentFileName">없음</strong></div>
+                <div class="meta-item"><span>계약서 구분</span><strong id="detectedFormType">-</strong></div>
+                <div class="meta-item"><span>적용 엔진</span><strong id="resolvedEngineName">-</strong></div>
+            </div>
+            <textarea id="sourceText" class="source-text" placeholder="계약서 원문이 여기에 표시됩니다."></textarea>
+            <div class="score-card">
+                <div class="score-title">유형별 점수</div>
+                <div id="scoreGrid" class="score-grid">
+                    <div class="score-box" data-type="유형1"><span>유형1</span><strong id="score1">0.0000</strong></div>
+                    <div class="score-box" data-type="유형2"><span>유형2</span><strong id="score2">0.0000</strong></div>
+                    <div class="score-box" data-type="유형3"><span>유형3</span><strong id="score3">0.0000</strong></div>
+                    <div class="score-box" data-type="유형4"><span>유형4</span><strong id="score4">0.0000</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="right-panel">
+            <div class="file-card card">
+                <div class="panel-title">파일 선택</div>
+                <div class="file-toolbar">
+                    <input type="file" id="fileInput" multiple accept=".txt,.ocr,.text" />
+                </div>
+                <ul id="fileList" class="file-list"></ul>
+            </div>
+
+            <div class="result-card card">
+                <div class="panel-title">추정 결과</div>
+                <div class="result-summary">
+                    <div class="result-type-wrap">
+                        <span class="result-label">최종 추정 유형</span>
+                        <div id="predictedType" class="predicted-type">-</div>
+                    </div>
+                    <div class="result-detail">
+                        <div><span>현재 선택 엔진</span><strong id="resolvedEngineName2">-</strong></div>
+                        <div><span>사용 임계값</span><strong id="thresholdInfo">-</strong></div>
+                    </div>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-label">진행 상태</div>
+                    <div class="progress-bar"><div id="progressBarFill" class="progress-fill"></div></div>
+                    <div id="progressText" class="progress-text">대기</div>
+                </div>
+                <div class="evidence-title">근거 문장</div>
+                <ul id="evidenceList" class="evidence-list"></ul>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div id="settingsModal" class="modal hidden">
+    <div class="modal-panel modal-wide">
+        <div class="modal-header">
+            <div>
+                <strong>설정 / 엔진 관리</strong>
+                <div class="modal-subtitle">현재 엔진 확인, 새 엔진 등록, 등록된 엔진 목록 관리</div>
+            </div>
+            <button type="button" id="closeSettingsBtn" class="icon-btn">닫기</button>
+        </div>
+        <div class="modal-body">
+            <section class="settings-section">
+                <h3>1. 현재 사용 엔진</h3>
+                <div class="settings-card-grid">
+                    <div class="saved-path-box">
+                        <span>현재 선택된 엔진</span>
+                        <strong id="currentSelectedEngineName">-</strong>
+                    </div>
+                    <div class="saved-path-box">
+                        <span>현재 엔진 폴더</span>
+                        <strong id="currentSelectedEnginePath">-</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h3>2. 새 엔진 등록</h3>
+                <div class="section-desc">엔진 폴더를 선택하면 경로가 입력됩니다. 엔진명과 설명은 필요하면 수정할 수 있습니다.</div>
+                <input type="hidden" id="engineIdHidden" />
+                <div class="form-grid-two">
+                    <div class="field dark-field">
+                        <label for="engineModelDirInput">학습모델 폴더 경로</label>
+                        <div class="input-action-row wide-action">
+                            <input id="engineModelDirInput" type="text" placeholder="best_model 폴더 경로" />
+                            <button type="button" class="btn tertiary" id="browseEngineDirBtn">엔진 폴더 찾기</button>
+                        </div>
+                    </div>
+                    <div class="field dark-field">
+                        <label for="engineNameInput">엔진명</label>
+                        <input id="engineNameInput" type="text" placeholder="예: KOGL 통합 엔진" />
+                    </div>
+                </div>
+                <div class="form-grid-two">
+                    <div class="field dark-field">
+                        <label for="engineFormTypeSelect">계약서 형식</label>
+                        <select id="engineFormTypeSelect">
+                            <option value="통합">통합</option>
+                            <option value="신형">신형</option>
+                            <option value="구형">구형</option>
+                        </select>
+                    </div>
+                    <div class="field dark-field">
+                        <label for="engineEnabledChk">사용 여부</label>
+                        <div class="inline-check"><input id="engineEnabledChk" type="checkbox" checked /> <span>사용</span></div>
+                    </div>
+                </div>
+                <div class="field dark-field">
+                    <label for="engineDescriptionInput">엔진 설명</label>
+                    <textarea id="engineDescriptionInput" class="description-input" placeholder="예: 통합 학습 데이터로 학습한 메인 엔진"></textarea>
+                </div>
+                <div class="engine-actions">
+                    <button type="button" class="btn primary" id="saveEngineBtn">엔진 등록 / 수정 저장</button>
+                    <button type="button" class="btn tertiary" id="newEngineBtn">입력 초기화</button>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h3>3. 등록된 엔진 목록</h3>
+                <div class="section-desc">목록에서 엔진을 선택하면 설명을 확인하고 현재 엔진으로 지정하거나 삭제할 수 있습니다.</div>
+                <div id="engineRegistry" class="engine-registry"></div>
+                <div class="engine-detail-box">
+                    <div class="saved-path-box">
+                        <span>선택한 엔진 설명</span>
+                        <strong id="engineDetailDescription">-</strong>
+                    </div>
+                </div>
+                <div class="engine-actions">
+                    <button type="button" class="btn secondary dark" id="saveSettingsBtn">현재 엔진으로 선택</button>
+                    <button type="button" class="btn danger" id="deleteEngineBtn">선택 엔진 삭제</button>
+                    <button type="button" class="btn tertiary" id="reloadSettingsBtn">목록 새로고침</button>
+                </div>
+                <div class="settings-card-grid compact-gap">
+                    <div class="saved-path-box">
+                        <span>엔진 목록 설정 파일</span>
+                        <strong id="enginesPathView">-</strong>
+                    </div>
+                    <div class="saved-path-box">
+                        <span>현재 선택 설정 파일</span>
+                        <strong id="settingsPathView">-</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

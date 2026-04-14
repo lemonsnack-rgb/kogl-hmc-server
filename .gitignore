@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.egg
+data_tot.zip
+docs.zip
+*.vol1.egg
+*.vol2.egg
